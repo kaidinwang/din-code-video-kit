@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><title>Din 科普影片模板</title>
+<style>body{margin:0;background:#111;color:#fff;font-family:sans-serif}
+#title{position:fixed;top:40px;width:100%;text-align:center;font-size:48px;font-weight:700}
+#sub{position:fixed;bottom:60px;width:100%;text-align:center;font-size:32px}</style></head>
+<body>
+<div id="title">先講結論：這裡換標題</div>
+<div id="sub">一個畫面，只講一件事</div>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(45,9/16,0.1,100);camera.position.z=8;
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);document.body.appendChild(renderer.domElement);
+const geo=new THREE.BoxGeometry(2,3,0.8);
+const mat=new THREE.MeshStandardMaterial({color:0x2e8b6e,roughness:0.35});
+const mesh=new THREE.Mesh(geo,mat);scene.add(mesh);
+scene.add(new THREE.AmbientLight(0xffffff,0.7));
+const light=new THREE.DirectionalLight(0xffffff,1.5);light.position.set(3,5,5);scene.add(light);
+function animate(){requestAnimationFrame(animate);mesh.rotation.y+=0.008;renderer.render(scene,camera);}
+animate();
+</script></body></html>
